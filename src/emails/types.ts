@@ -1,0 +1,70 @@
+export type TemplateName =
+  | "user_verify_email"
+  | "user_reset_password"
+  | "crm_otp_code"
+  | "contact_request_admin"
+  | "account_deletion_admin"
+  | "order_customer_confirmation"
+  | "order_admin_notification";
+
+export interface UserVerifyEmailData {
+  confirmLink: string;
+  isResend?: boolean;
+}
+
+export interface UserResetPasswordData {
+  resetLink: string;
+}
+
+export interface CrmOtpCodeData {
+  code: string;
+  ttlMinutes: number;
+}
+
+export interface ContactRequestAdminData {
+  requestId: string;
+  email?: string | null;
+  contactInfo?: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface AccountDeletionAdminData {
+  requestId: string;
+  email?: string | null;
+  contactInfo?: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface OrderCustomerConfirmationData {
+  eventTitle: string;
+  eventType: string;
+  bookingId: string;
+  customerName?: string | null;
+  email: string;
+  preferredContact?: string | null;
+  customerNote?: string | null;
+  createdAt: string;
+}
+
+export interface OrderAdminNotificationData {
+  eventTitle: string;
+  eventType: string;
+  bookingId: string;
+  customerName?: string | null;
+  email: string;
+  preferredContact?: string | null;
+  customerNote?: string | null;
+  createdAt: string;
+}
+
+export interface TemplateDataByName {
+  user_verify_email: UserVerifyEmailData;
+  user_reset_password: UserResetPasswordData;
+  crm_otp_code: CrmOtpCodeData;
+  contact_request_admin: ContactRequestAdminData;
+  account_deletion_admin: AccountDeletionAdminData;
+  order_customer_confirmation: OrderCustomerConfirmationData;
+  order_admin_notification: OrderAdminNotificationData;
+}
