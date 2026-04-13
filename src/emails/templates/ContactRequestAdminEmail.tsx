@@ -24,7 +24,7 @@ export function ContactRequestAdminEmail({
     <BaseEmailLayout
       preview="Nowe zapytanie kontaktowe"
       title="Nowe zapytanie kontaktowe"
-      subtitle="Użytkownik wysłał wiadomość przez formularz kontaktowy w wyjazdy.yoga."
+      subtitle="Ktoś ze społeczności wyjazdy.yoga przesłał nową wiadomość."
     >
       <Text className="m-0 text-sm leading-6 text-gray-700">
         <strong>ID:</strong> {requestId}
@@ -37,6 +37,7 @@ export function ContactRequestAdminEmail({
       </Text>
       <Hr className="my-4 border-gray-200" />
       <Section className="rounded-xl bg-gray-100 px-4 py-4">
+        <Text className="m-0 text-xs uppercase tracking-[0.08em] text-gray-500">Wiadomość</Text>
         <Text className="m-0 whitespace-pre-wrap text-sm leading-6 text-gray-800">{message}</Text>
       </Section>
       <Text className="m-0 mt-5 text-xs leading-5 text-gray-500">

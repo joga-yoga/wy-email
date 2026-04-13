@@ -12,7 +12,7 @@ export function CrmOtpEmail({ code, ttlMinutes }: CrmOtpEmailProps) {
     <BaseEmailLayout
       preview="Twój jednorazowy kod CRM"
       title="Kod weryfikacyjny CRM"
-      subtitle="Wpisz ten kod, aby bezpiecznie zakończyć logowanie."
+      subtitle="Wpisz ten kod, aby bezpiecznie dokończyć logowanie."
     >
       <Section className="rounded-xl bg-gray-100 px-4 py-5">
         <Text className="m-0 text-center font-mono text-4xl font-bold tracking-[0.35em] text-gray-800">
@@ -20,7 +20,7 @@ export function CrmOtpEmail({ code, ttlMinutes }: CrmOtpEmailProps) {
         </Text>
       </Section>
       <Text className="m-0 mt-6 text-base leading-7 text-gray-700">
-        Kod wygasa za {ttlMinutes} minut. Nie udostępniaj go nikomu.
+        Kod jest ważny przez {ttlMinutes} minut. Dla bezpieczeństwa nie udostępniaj go nikomu.
       </Text>
     </BaseEmailLayout>
   );

@@ -6,6 +6,7 @@ import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdmin
 import { CrmOtpEmail } from "@/emails/templates/CrmOtpEmail";
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
+import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
 import { UserResetPasswordEmail } from "@/emails/templates/UserResetPasswordEmail";
 import { UserVerifyEmail } from "@/emails/templates/UserVerifyEmail";
 import type { TemplateDataByName, TemplateName } from "@/emails/types";
@@ -222,6 +223,33 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       };
     },
     component: (data) => <OrderAdminNotificationEmail {...data} />,
+  },
+  order_partner_notification: {
+    label: "Nowa rezerwacja (partner)",
+    sampleData: {
+      eventTitle: "Weekendowy wyjazd jogowy w górach",
+      eventType: "retreat",
+      bookingId: "f8bdf96f-c55c-47de-a0c0-a0e1c0dcafe1",
+      customerName: "Anna Kowalska",
+      email: "alex@example.com",
+      preferredContact: "Email",
+      customerNote: "Proszę o informacje o wolnych pokojach dwuosobowych.",
+      createdAt: "2026-02-20T12:00:00Z",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        eventTitle: parseRequiredString(record, "eventTitle"),
+        eventType: parseRequiredString(record, "eventType"),
+        bookingId: parseRequiredString(record, "bookingId"),
+        customerName: parseOptionalString(record, "customerName"),
+        email: parseRequiredString(record, "email"),
+        preferredContact: parseOptionalString(record, "preferredContact"),
+        customerNote: parseOptionalString(record, "customerNote"),
+        createdAt: parseRequiredString(record, "createdAt"),
+      };
+    },
+    component: (data) => <OrderPartnerNotificationEmail {...data} />,
   },
 };
 

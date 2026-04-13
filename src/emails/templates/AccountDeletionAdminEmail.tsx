@@ -24,7 +24,7 @@ export function AccountDeletionAdminEmail({
     <BaseEmailLayout
       preview="Prośba o usunięcie konta"
       title="Prośba o usunięcie konta"
-      subtitle="Użytkownik poprosił o usunięcie konta i zostawił wiadomość."
+      subtitle="Użytkownik poprosił o usunięcie konta i przekazał szczegóły."
     >
       <Text className="m-0 text-sm leading-6 text-gray-700">
         <strong>ID:</strong> {requestId}
@@ -37,6 +37,7 @@ export function AccountDeletionAdminEmail({
       </Text>
       <Hr className="my-4 border-gray-200" />
       <Section className="rounded-xl bg-gray-100 px-4 py-4">
+        <Text className="m-0 text-xs uppercase tracking-[0.08em] text-gray-500">Wiadomość</Text>
         <Text className="m-0 whitespace-pre-wrap text-sm leading-6 text-gray-800">{message}</Text>
       </Section>
       <Text className="m-0 mt-5 text-xs leading-5 text-gray-500">

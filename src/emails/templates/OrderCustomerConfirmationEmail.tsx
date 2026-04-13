@@ -2,6 +2,7 @@ import { Hr, Section, Text } from "@react-email/components";
 
 import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 import { formatDatePl } from "@/emails/utils/formatDatePl";
+import { getOrderEventCopy } from "@/emails/utils/getOrderEventCopy";
 
 export interface OrderCustomerConfirmationEmailProps {
   eventTitle: string;
@@ -25,22 +26,23 @@ export function OrderCustomerConfirmationEmail({
   createdAt,
 }: OrderCustomerConfirmationEmailProps) {
   const createdAtFormatted = formatDatePl(createdAt);
+  const eventCopy = getOrderEventCopy(eventType);
 
   return (
     <BaseEmailLayout
       preview={`Potwierdzenie rezerwacji: ${eventTitle}`}
       title="Twoja rezerwacja została przyjęta"
-      subtitle="Dziękujemy za zgłoszenie. Skontaktujemy się z Tobą wkrótce."
+      subtitle={`Dziękujemy za zgłoszenie ${eventCopy.signupPhrase}. Wkrótce odezwiemy się z kolejnymi szczegółami.`}
     >
       <Text className="m-0 text-base leading-7 text-gray-700">
-        Dziękujemy za rezerwację przez wyjazdy.yoga. Poniżej znajdziesz podsumowanie:
+        Cieszymy się, że praktykujesz z nami. Poniżej znajdziesz podsumowanie swojej rezerwacji.
       </Text>
       <Hr className="my-4 border-gray-200" />
       <Text className="m-0 text-sm leading-6 text-gray-700">
-        <strong>Wydarzenie:</strong> {eventTitle}
+        <strong>{eventCopy.entityLabel}:</strong> {eventTitle}
       </Text>
       <Text className="m-0 text-sm leading-6 text-gray-700">
-        <strong>Typ wydarzenia:</strong> {eventType}
+        <strong>Typ wydarzenia:</strong> {eventCopy.typeLabel}
       </Text>
       <Text className="m-0 text-sm leading-6 text-gray-700">
         <strong>ID rezerwacji:</strong> {bookingId}

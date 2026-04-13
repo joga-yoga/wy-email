@@ -2,6 +2,7 @@ import { Hr, Section, Text } from "@react-email/components";
 
 import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 import { formatDatePl } from "@/emails/utils/formatDatePl";
+import { getOrderEventCopy } from "@/emails/utils/getOrderEventCopy";
 
 export interface OrderAdminNotificationEmailProps {
   eventTitle: string;
@@ -25,19 +26,20 @@ export function OrderAdminNotificationEmail({
   createdAt,
 }: OrderAdminNotificationEmailProps) {
   const createdAtFormatted = formatDatePl(createdAt);
+  const eventCopy = getOrderEventCopy(eventType);
 
   return (
     <BaseEmailLayout
-      preview={`Nowa rezerwacja: ${bookingId}`}
+      preview={`Nowa rezerwacja ${eventCopy.entityLabelLower}: ${bookingId}`}
       title="Nowa rezerwacja do obsługi"
-      subtitle="W systemie pojawiła się nowa rezerwacja wymagająca kontaktu."
+      subtitle={`W społeczności pojawiła się nowa rezerwacja ${eventCopy.entityLabelLower} wymagająca kontaktu.`}
     >
       <Hr className="my-1 border-gray-200" />
       <Text className="m-0 text-sm leading-6 text-gray-700">
-        <strong>Wydarzenie:</strong> {eventTitle}
+        <strong>{eventCopy.entityLabel}:</strong> {eventTitle}
       </Text>
       <Text className="m-0 text-sm leading-6 text-gray-700">
-        <strong>Typ wydarzenia:</strong> {eventType}
+        <strong>Typ wydarzenia:</strong> {eventCopy.typeLabel}
       </Text>
       <Text className="m-0 text-sm leading-6 text-gray-700">
         <strong>ID rezerwacji:</strong> {bookingId}

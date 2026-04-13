@@ -16,13 +16,13 @@ export function UserVerifyEmail({ confirmLink, isResend = false }: UserVerifyEma
       title="Potwierdź adres e-mail"
       subtitle={
         isResend
-          ? "Wysłaliśmy nowy link weryfikacyjny dla Twojego konta."
-          : "Witamy w wyjazdy.yoga. Jedno potwierdzenie i możesz działać dalej."
+          ? "Wysłaliśmy nowy link weryfikacyjny, aby dokończyć aktywację konta."
+          : "Witamy w wyjazdy.yoga. Potwierdź e-mail i dołącz do naszej społeczności."
       }
     >
       <Text className="m-0 text-base leading-7 text-gray-700">
-        Potwierdź adres e-mail, aby zabezpieczyć konto i kontynuować korzystanie z platformy
-        wyjazdy.yoga.
+        Potwierdź adres e-mail, żeby bezpiecznie korzystać z konta i otrzymywać ważne informacje o
+        swoich rezerwacjach.
       </Text>
       <Button
         href={confirmLink}

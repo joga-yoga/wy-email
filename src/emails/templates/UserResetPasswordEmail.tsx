@@ -13,10 +13,11 @@ export function UserResetPasswordEmail({ resetLink }: UserResetPasswordEmailProp
     <BaseEmailLayout
       preview="Zmień hasło do konta"
       title="Prośba o reset hasła"
-      subtitle="Użyj bezpiecznego linku, aby ustawić nowe hasło."
+      subtitle="Skorzystaj z bezpiecznego linku, aby ustawić nowe hasło."
     >
       <Text className="m-0 text-base leading-7 text-gray-700">
-        Otrzymaliśmy prośbę o zmianę hasła. Jeśli to Ty, przejdź dalej przyciskiem poniżej.
+        Otrzymaliśmy prośbę o zmianę hasła. Jeśli to Ty, kliknij przycisk poniżej i ustaw nowe
+        hasło.
       </Text>
       <Button
         href={resetLink}
@@ -26,7 +27,7 @@ export function UserResetPasswordEmail({ resetLink }: UserResetPasswordEmailProp
         Zmień hasło
       </Button>
       <Text className="m-0 mt-6 text-sm leading-6 text-gray-600">
-        Jeśli nie prosiłeś(-aś) o taką zmianę, zignoruj tę wiadomość.
+        Jeśli to nie Ty, zignoruj tę wiadomość. Twoje obecne hasło pozostanie bez zmian.
       </Text>
       <Link href={resetLink} className="text-sm underline" style={{ color: buttonColor }}>
         {resetLink}

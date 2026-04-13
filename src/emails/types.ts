@@ -5,7 +5,8 @@ export type TemplateName =
   | "contact_request_admin"
   | "account_deletion_admin"
   | "order_customer_confirmation"
-  | "order_admin_notification";
+  | "order_admin_notification"
+  | "order_partner_notification";
 
 export interface UserVerifyEmailData {
   confirmLink: string;
@@ -59,6 +60,17 @@ export interface OrderAdminNotificationData {
   createdAt: string;
 }
 
+export interface OrderPartnerNotificationData {
+  eventTitle: string;
+  eventType: string;
+  bookingId: string;
+  customerName?: string | null;
+  email: string;
+  preferredContact?: string | null;
+  customerNote?: string | null;
+  createdAt: string;
+}
+
 export interface TemplateDataByName {
   user_verify_email: UserVerifyEmailData;
   user_reset_password: UserResetPasswordData;
@@ -67,4 +79,5 @@ export interface TemplateDataByName {
   account_deletion_admin: AccountDeletionAdminData;
   order_customer_confirmation: OrderCustomerConfirmationData;
   order_admin_notification: OrderAdminNotificationData;
+  order_partner_notification: OrderPartnerNotificationData;
 }
