@@ -3,6 +3,7 @@ export type TemplateName =
   | "user_reset_password"
   | "crm_otp_code"
   | "contact_request_admin"
+  | "event_contact_request"
   | "account_deletion_admin"
   | "order_customer_confirmation"
   | "order_admin_notification"
@@ -24,6 +25,17 @@ export interface CrmOtpCodeData {
 
 export interface ContactRequestAdminData {
   requestId: string;
+  email?: string | null;
+  contactInfo?: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface EventContactRequestData {
+  requestId: string;
+  eventTitle: string;
+  eventUrl: string;
+  eventType: string;
   email?: string | null;
   contactInfo?: string | null;
   message: string;
@@ -76,6 +88,7 @@ export interface TemplateDataByName {
   user_reset_password: UserResetPasswordData;
   crm_otp_code: CrmOtpCodeData;
   contact_request_admin: ContactRequestAdminData;
+  event_contact_request: EventContactRequestData;
   account_deletion_admin: AccountDeletionAdminData;
   order_customer_confirmation: OrderCustomerConfirmationData;
   order_admin_notification: OrderAdminNotificationData;

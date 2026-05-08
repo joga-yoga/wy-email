@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import { AccountDeletionAdminEmail } from "@/emails/templates/AccountDeletionAdminEmail";
 import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdminEmail";
 import { CrmOtpEmail } from "@/emails/templates/CrmOtpEmail";
+import { EventContactRequestEmail } from "@/emails/templates/EventContactRequestEmail";
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
@@ -148,6 +149,33 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       };
     },
     component: (data) => <ContactRequestAdminEmail {...data} />,
+  },
+  event_contact_request: {
+    label: "Zapytanie o wydarzenie",
+    sampleData: {
+      requestId: "6f6a5146-c2f5-442d-8717-c8d20b4767c1",
+      eventTitle: "Weekendowy wyjazd jogowy w górach",
+      eventUrl: "https://wyjazdy.yoga/retreats/weekendowy-wyjazd-jogowy-w-gorach",
+      eventType: "retreat",
+      email: "anna@example.com",
+      contactInfo: "+48 500 600 700",
+      message: "Dzień dobry, chciałabym zapytać o dostępność miejsc i poziom praktyki.",
+      createdAt: "2026-02-20T12:00:00Z",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        requestId: parseRequiredString(record, "requestId"),
+        eventTitle: parseRequiredString(record, "eventTitle"),
+        eventUrl: parseRequiredString(record, "eventUrl"),
+        eventType: parseRequiredString(record, "eventType"),
+        email: parseOptionalString(record, "email"),
+        contactInfo: parseOptionalString(record, "contactInfo"),
+        message: parseRequiredString(record, "message"),
+        createdAt: parseRequiredString(record, "createdAt"),
+      };
+    },
+    component: (data) => <EventContactRequestEmail {...data} />,
   },
   account_deletion_admin: {
     label: "Prośba o usunięcie konta (admin)",
