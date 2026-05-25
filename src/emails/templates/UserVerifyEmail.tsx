@@ -17,7 +17,7 @@ export function UserVerifyEmail({ confirmLink, isResend = false }: UserVerifyEma
       subtitle={
         isResend
           ? "Wysłaliśmy nowy link weryfikacyjny, aby dokończyć aktywację konta."
-          : "Witamy w wyjazdy.yoga. Potwierdź e-mail i dołącz do naszej społeczności."
+          : "Witamy w joga.yoga. Potwierdź e-mail i dołącz do naszej społeczności."
       }
     >
       <Text className="m-0 text-base leading-7 text-gray-700">

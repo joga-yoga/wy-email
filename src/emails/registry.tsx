@@ -155,7 +155,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
     sampleData: {
       requestId: "6f6a5146-c2f5-442d-8717-c8d20b4767c1",
       eventTitle: "Weekendowy wyjazd jogowy w górach",
-      eventUrl: "https://wyjazdy.yoga/retreats/weekendowy-wyjazd-jogowy-w-gorach",
+      eventUrl: "https://joga.yoga/r/weekendowy-wyjazd-jogowy-w-gorach",
       eventType: "retreat",
       email: "anna@example.com",
       contactInfo: "+48 500 600 700",

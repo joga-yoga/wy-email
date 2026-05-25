@@ -187,7 +187,7 @@ export function BaseEmailLayout({ preview, title, subtitle, children }: BaseEmai
                   lineHeight: "20px",
                 }}
               >
-                wyjazdy.yoga • wiadomość systemowa
+                joga.yoga • wiadomość systemowa
               </Text>
             </Section>
           </Container>

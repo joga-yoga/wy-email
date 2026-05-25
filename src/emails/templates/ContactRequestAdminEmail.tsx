@@ -24,7 +24,7 @@ export function ContactRequestAdminEmail({
     <BaseEmailLayout
       preview="Nowe zapytanie kontaktowe"
       title="Nowe zapytanie kontaktowe"
-      subtitle="Ktoś ze społeczności wyjazdy.yoga przesłał nową wiadomość."
+      subtitle="Ktoś ze społeczności joga.yoga przesłał nową wiadomość."
     >
       <Text className="m-0 text-sm leading-6 text-gray-700">
         <strong>ID:</strong> {requestId}
