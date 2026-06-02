@@ -86,7 +86,7 @@ export function BaseEmailLayout({ preview, title, subtitle, children }: BaseEmai
               <Section style={{ marginBottom: "12px", textAlign: "center" }}>
                 <Img
                   src={logoUrl}
-                  alt="Wyjazdy Yoga"
+                  alt="Joga Yoga"
                   width="56"
                   height="56"
                   style={{
@@ -150,7 +150,7 @@ export function BaseEmailLayout({ preview, title, subtitle, children }: BaseEmai
                     textAlign: "center",
                   }}
                 >
-                  wyjazdy
+                  joga
                   <span
                     style={{
                       marginLeft: "2px",
