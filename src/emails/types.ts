@@ -4,6 +4,8 @@ export type TemplateName =
   | "crm_otp_code"
   | "contact_request_admin"
   | "event_contact_request"
+  | "instructor_contact_request"
+  | "instructor_contact_confirmation"
   | "account_deletion_admin"
   | "order_customer_confirmation"
   | "order_admin_notification"
@@ -38,6 +40,23 @@ export interface EventContactRequestData {
   eventType: string;
   email?: string | null;
   contactInfo?: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface InstructorContactRequestData {
+  requestId: string;
+  instructorName: string;
+  instructorUrl: string;
+  email?: string | null;
+  contactInfo?: string | null;
+  message: string;
+  createdAt: string;
+}
+
+export interface InstructorContactConfirmationData {
+  instructorName: string;
+  instructorUrl: string;
   message: string;
   createdAt: string;
 }
@@ -89,6 +108,8 @@ export interface TemplateDataByName {
   crm_otp_code: CrmOtpCodeData;
   contact_request_admin: ContactRequestAdminData;
   event_contact_request: EventContactRequestData;
+  instructor_contact_request: InstructorContactRequestData;
+  instructor_contact_confirmation: InstructorContactConfirmationData;
   account_deletion_admin: AccountDeletionAdminData;
   order_customer_confirmation: OrderCustomerConfirmationData;
   order_admin_notification: OrderAdminNotificationData;

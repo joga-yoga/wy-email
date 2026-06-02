@@ -5,6 +5,8 @@ import { AccountDeletionAdminEmail } from "@/emails/templates/AccountDeletionAdm
 import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdminEmail";
 import { CrmOtpEmail } from "@/emails/templates/CrmOtpEmail";
 import { EventContactRequestEmail } from "@/emails/templates/EventContactRequestEmail";
+import { InstructorContactConfirmationEmail } from "@/emails/templates/InstructorContactConfirmationEmail";
+import { InstructorContactRequestEmail } from "@/emails/templates/InstructorContactRequestEmail";
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
@@ -176,6 +178,50 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       };
     },
     component: (data) => <EventContactRequestEmail {...data} />,
+  },
+  instructor_contact_request: {
+    label: "Wiadomość do instruktora",
+    sampleData: {
+      requestId: "6f6a5146-c2f5-442d-8717-c8d20b4767c1",
+      instructorName: "Anna Kowalska",
+      instructorUrl: "https://joga.yoga/instruktor/anna-kowalska",
+      email: "kontakt@example.com",
+      contactInfo: "+48 500 600 700",
+      message: "Dzień dobry, chciałabym zapytać o zajęcia indywidualne i dostępne terminy.",
+      createdAt: "2026-02-20T12:00:00Z",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        requestId: parseRequiredString(record, "requestId"),
+        instructorName: parseRequiredString(record, "instructorName"),
+        instructorUrl: parseRequiredString(record, "instructorUrl"),
+        email: parseOptionalString(record, "email"),
+        contactInfo: parseOptionalString(record, "contactInfo"),
+        message: parseRequiredString(record, "message"),
+        createdAt: parseRequiredString(record, "createdAt"),
+      };
+    },
+    component: (data) => <InstructorContactRequestEmail {...data} />,
+  },
+  instructor_contact_confirmation: {
+    label: "Potwierdzenie wiadomości do instruktora (użytkownik)",
+    sampleData: {
+      instructorName: "Anna Kowalska",
+      instructorUrl: "https://joga.yoga/instruktor/anna-kowalska",
+      message: "Dzień dobry, chciałabym zapytać o zajęcia indywidualne i dostępne terminy.",
+      createdAt: "2026-02-20T12:00:00Z",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        instructorName: parseRequiredString(record, "instructorName"),
+        instructorUrl: parseRequiredString(record, "instructorUrl"),
+        message: parseRequiredString(record, "message"),
+        createdAt: parseRequiredString(record, "createdAt"),
+      };
+    },
+    component: (data) => <InstructorContactConfirmationEmail {...data} />,
   },
   account_deletion_admin: {
     label: "Prośba o usunięcie konta (admin)",
