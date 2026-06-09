@@ -43,8 +43,8 @@ export function InstructorClaimSignupEmail({
         {loginLink}
       </Link>
       <Text className="m-0 mt-4 text-xs leading-5 text-gray-500">
-        Jeśli nie chcesz przejąć tego profilu, możesz zignorować tę wiadomość — zostaniesz
-        nadal widoczny/a jako instruktor na wydarzeniu.
+        Jeśli nie chcesz przejąć tego profilu, możesz zignorować tę wiadomość — zostaniesz nadal
+        widoczny/a jako instruktor na wydarzeniu.
       </Text>
     </BaseEmailLayout>
   );

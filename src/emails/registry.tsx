@@ -5,6 +5,8 @@ import { AccountDeletionAdminEmail } from "@/emails/templates/AccountDeletionAdm
 import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdminEmail";
 import { CrmOtpEmail } from "@/emails/templates/CrmOtpEmail";
 import { EventContactRequestEmail } from "@/emails/templates/EventContactRequestEmail";
+import { InstructorClaimExistingEmail } from "@/emails/templates/InstructorClaimExistingEmail";
+import { InstructorClaimSignupEmail } from "@/emails/templates/InstructorClaimSignupEmail";
 import { InstructorContactConfirmationEmail } from "@/emails/templates/InstructorContactConfirmationEmail";
 import { InstructorContactRequestEmail } from "@/emails/templates/InstructorContactRequestEmail";
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
@@ -12,8 +14,6 @@ import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomer
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
 import { UserResetPasswordEmail } from "@/emails/templates/UserResetPasswordEmail";
 import { UserVerifyEmail } from "@/emails/templates/UserVerifyEmail";
-import { InstructorClaimExistingEmail } from "@/emails/templates/InstructorClaimExistingEmail";
-import { InstructorClaimSignupEmail } from "@/emails/templates/InstructorClaimSignupEmail";
 import type { TemplateDataByName, TemplateName } from "@/emails/types";
 
 export class TemplateRenderError extends Error {
