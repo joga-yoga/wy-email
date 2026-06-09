@@ -12,6 +12,8 @@ import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomer
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
 import { UserResetPasswordEmail } from "@/emails/templates/UserResetPasswordEmail";
 import { UserVerifyEmail } from "@/emails/templates/UserVerifyEmail";
+import { InstructorClaimExistingEmail } from "@/emails/templates/InstructorClaimExistingEmail";
+import { InstructorClaimSignupEmail } from "@/emails/templates/InstructorClaimSignupEmail";
 import type { TemplateDataByName, TemplateName } from "@/emails/types";
 
 export class TemplateRenderError extends Error {
@@ -324,6 +326,40 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       };
     },
     component: (data) => <OrderPartnerNotificationEmail {...data} />,
+  },
+  instructor_claim_existing: {
+    label: "Przejmij profil instruktora (konto istnieje)",
+    sampleData: {
+      instructorName: "Anna Kowalska",
+      claimLink: "https://joga.yoga/profile/login?email=anna%40example.com",
+      eventTitle: "Weekendowy warsztat jogi",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        instructorName: parseRequiredString(record, "instructorName"),
+        claimLink: parseRequiredString(record, "claimLink"),
+        eventTitle: parseOptionalString(record, "eventTitle"),
+      };
+    },
+    component: (data) => <InstructorClaimExistingEmail {...data} />,
+  },
+  instructor_claim_signup: {
+    label: "Przejmij profil instruktora (nowe konto)",
+    sampleData: {
+      instructorName: "Marek Nowak",
+      loginLink: "https://joga.yoga/profile/login?email=marek%40example.com",
+      eventTitle: "Weekendowy warsztat jogi",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        instructorName: parseRequiredString(record, "instructorName"),
+        loginLink: parseRequiredString(record, "loginLink"),
+        eventTitle: parseOptionalString(record, "eventTitle"),
+      };
+    },
+    component: (data) => <InstructorClaimSignupEmail {...data} />,
   },
 };
 

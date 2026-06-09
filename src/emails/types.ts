@@ -9,7 +9,9 @@ export type TemplateName =
   | "account_deletion_admin"
   | "order_customer_confirmation"
   | "order_admin_notification"
-  | "order_partner_notification";
+  | "order_partner_notification"
+  | "instructor_claim_existing"
+  | "instructor_claim_signup";
 
 export interface UserVerifyEmailData {
   confirmLink: string;
@@ -102,6 +104,18 @@ export interface OrderPartnerNotificationData {
   createdAt: string;
 }
 
+export interface InstructorClaimExistingData {
+  instructorName: string;
+  claimLink: string;
+  eventTitle?: string | null;
+}
+
+export interface InstructorClaimSignupData {
+  instructorName: string;
+  loginLink: string;
+  eventTitle?: string | null;
+}
+
 export interface TemplateDataByName {
   user_verify_email: UserVerifyEmailData;
   user_reset_password: UserResetPasswordData;
@@ -114,4 +128,6 @@ export interface TemplateDataByName {
   order_customer_confirmation: OrderCustomerConfirmationData;
   order_admin_notification: OrderAdminNotificationData;
   order_partner_notification: OrderPartnerNotificationData;
+  instructor_claim_existing: InstructorClaimExistingData;
+  instructor_claim_signup: InstructorClaimSignupData;
 }
