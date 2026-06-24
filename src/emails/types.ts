@@ -11,7 +11,9 @@ export type TemplateName =
   | "order_admin_notification"
   | "order_partner_notification"
   | "instructor_claim_existing"
-  | "instructor_claim_signup";
+  | "instructor_claim_signup"
+  | "studio_claim_existing"
+  | "studio_claim_signup";
 
 export interface UserVerifyEmailData {
   confirmLink: string;
@@ -116,6 +118,16 @@ export interface InstructorClaimSignupData {
   eventTitle?: string | null;
 }
 
+export interface StudioClaimExistingData {
+  studioName: string;
+  loginLink: string;
+}
+
+export interface StudioClaimSignupData {
+  studioName: string;
+  loginLink: string;
+}
+
 export interface TemplateDataByName {
   user_verify_email: UserVerifyEmailData;
   user_reset_password: UserResetPasswordData;
@@ -130,4 +142,6 @@ export interface TemplateDataByName {
   order_partner_notification: OrderPartnerNotificationData;
   instructor_claim_existing: InstructorClaimExistingData;
   instructor_claim_signup: InstructorClaimSignupData;
+  studio_claim_existing: StudioClaimExistingData;
+  studio_claim_signup: StudioClaimSignupData;
 }
