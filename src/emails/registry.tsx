@@ -331,7 +331,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
     label: "Przejmij profil instruktora (konto istnieje)",
     sampleData: {
       instructorName: "Anna Kowalska",
-      claimLink: "https://joga.yoga/konto/logowanie?email=anna%40example.com",
+      claimLink: "https://joga.yoga/account/login?email=anna%40example.com",
       eventTitle: "Weekendowy warsztat jogi",
     },
     validate: (input) => {
@@ -348,7 +348,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
     label: "Przejmij profil instruktora (nowe konto)",
     sampleData: {
       instructorName: "Marek Nowak",
-      loginLink: "https://joga.yoga/konto/logowanie?email=marek%40example.com",
+      loginLink: "https://joga.yoga/account/login?email=marek%40example.com",
       eventTitle: "Weekendowy warsztat jogi",
     },
     validate: (input) => {

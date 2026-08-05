@@ -45,7 +45,7 @@ export function StudioClaimSignupEmail({
 
 StudioClaimSignupEmail.PreviewProps = {
   studioName: "Yoga Space",
-  loginLink: "https://joga.yoga/konto/logowanie?email=wlasciciel%40studio.pl",
+  loginLink: "https://joga.yoga/account/login?email=wlasciciel%40studio.pl",
 } as StudioClaimSignupEmailProps;
 
 export default StudioClaimSignupEmail;

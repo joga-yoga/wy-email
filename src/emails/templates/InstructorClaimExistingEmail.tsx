@@ -52,7 +52,7 @@ export function InstructorClaimExistingEmail({
 
 InstructorClaimExistingEmail.PreviewProps = {
   instructorName: "Anna Kowalska",
-  claimLink: "https://joga.yoga/konto/logowanie?email=anna%40example.com",
+  claimLink: "https://joga.yoga/account/login?email=anna%40example.com",
   eventTitle: "Weekendowy warsztat jogi",
 } as InstructorClaimExistingEmailProps;
 

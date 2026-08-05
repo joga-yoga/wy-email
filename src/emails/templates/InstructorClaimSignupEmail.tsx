@@ -52,7 +52,7 @@ export function InstructorClaimSignupEmail({
 
 InstructorClaimSignupEmail.PreviewProps = {
   instructorName: "Marek Nowak",
-  loginLink: "https://joga.yoga/konto/logowanie?email=marek%40example.com",
+  loginLink: "https://joga.yoga/account/login?email=marek%40example.com",
   eventTitle: "Weekendowy warsztat jogi",
 } as InstructorClaimSignupEmailProps;
 
