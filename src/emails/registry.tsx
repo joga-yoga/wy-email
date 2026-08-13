@@ -2,6 +2,7 @@ import { render } from "@react-email/render";
 import type { ReactElement } from "react";
 
 import { AccountDeletionAdminEmail } from "@/emails/templates/AccountDeletionAdminEmail";
+import { BookingConfirmedEmail } from "@/emails/templates/BookingConfirmedEmail";
 import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdminEmail";
 import { CrmOtpEmail } from "@/emails/templates/CrmOtpEmail";
 import { EventContactRequestEmail } from "@/emails/templates/EventContactRequestEmail";
@@ -12,7 +13,15 @@ import { InstructorContactRequestEmail } from "@/emails/templates/InstructorCont
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
+import { OrganizerInviteEmail } from "@/emails/templates/OrganizerInviteEmail";
+import { ScheduleChangeMultiEmail } from "@/emails/templates/ScheduleChangeMultiEmail";
+import { ScheduleChangeSingleEmail } from "@/emails/templates/ScheduleChangeSingleEmail";
+import { StudioClaimExistingEmail } from "@/emails/templates/StudioClaimExistingEmail";
+import { StudioClaimSignupEmail } from "@/emails/templates/StudioClaimSignupEmail";
+import { StudioVerificationAdminEmail } from "@/emails/templates/StudioVerificationAdminEmail";
+import { UserInviteEmail } from "@/emails/templates/UserInviteEmail";
 import { UserResetPasswordEmail } from "@/emails/templates/UserResetPasswordEmail";
+import { UserStudioConnectedEmail } from "@/emails/templates/UserStudioConnectedEmail";
 import { UserVerifyEmail } from "@/emails/templates/UserVerifyEmail";
 import type { TemplateDataByName, TemplateName } from "@/emails/types";
 
@@ -89,6 +98,29 @@ const parseRequiredNumber = (record: Record<string, unknown>, key: string): numb
   return value;
 };
 
+/** The studio identity row, shared by every template that shows one. */
+const parseStudioRow = (record: Record<string, unknown>) => ({
+  studioId: parseOptionalString(record, "studioId"),
+  studioName: parseOptionalString(record, "studioName"),
+  studioAddress: parseOptionalString(record, "studioAddress"),
+  studioImageId: parseOptionalString(record, "studioImageId"),
+  studioUrl: parseOptionalString(record, "studioUrl"),
+});
+
+/** One changed session. Shared by the single- and multi-session schedule templates, so
+ * the two cannot drift into accepting different shapes for the same thing. */
+const parseSessionChange = (record: Record<string, unknown>) => ({
+  changeType: parseRequiredString(record, "changeType"),
+  date: parseOptionalString(record, "date"),
+  oldStartTime: parseOptionalString(record, "oldStartTime"),
+  newStartTime: parseOptionalString(record, "newStartTime"),
+  endTime: parseOptionalString(record, "endTime"),
+  instructorName: parseOptionalString(record, "instructorName"),
+  instructorId: parseOptionalString(record, "instructorId"),
+  instructorImageId: parseOptionalString(record, "instructorImageId"),
+  previousInstructorName: parseOptionalString(record, "previousInstructorName"),
+});
+
 const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
   user_verify_email: {
     label: "Potwierdzenie adresu e-mail",
@@ -136,7 +168,6 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
   contact_request_admin: {
     label: "Zapytanie kontaktowe (admin)",
     sampleData: {
-      requestId: "6f6a5146-c2f5-442d-8717-c8d20b4767c1",
       email: "user@example.com",
       contactInfo: "@telegram",
       message: "Dzień dobry, proszę o kontakt w sprawie mojego wyjazdu.",
@@ -145,7 +176,9 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
     validate: (input) => {
       const record = asRecord(input);
       return {
-        requestId: parseRequiredString(record, "requestId"),
+        // Optional: the platform contact form stopped persisting a row when
+        // `contact_requests` was dropped, so there is no id to quote.
+        requestId: parseOptionalString(record, "requestId"),
         email: parseOptionalString(record, "email"),
         contactInfo: parseOptionalString(record, "contactInfo"),
         message: parseRequiredString(record, "message"),
@@ -360,6 +393,227 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       };
     },
     component: (data) => <InstructorClaimSignupEmail {...data} />,
+  },
+  // ⚠ These two templates existed but were never registered, so every
+  // `studio_claim_*` render returned 404 Template not found. The outbox worker turns
+  // that from "the fallback quietly went out" into a visible retryable failure, which
+  // is how it was found.
+  studio_claim_existing: {
+    label: "Przejmij swoje studio (konto istnieje)",
+    sampleData: {
+      studioName: "Yoga Space",
+      loginLink: "https://joga.yoga/account/login?email=wlasciciel%40studio.pl",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        studioName: parseRequiredString(record, "studioName"),
+        loginLink: parseRequiredString(record, "loginLink"),
+      };
+    },
+    component: (data) => <StudioClaimExistingEmail {...data} />,
+  },
+  studio_claim_signup: {
+    label: "Przejmij swoje studio (nowe konto)",
+    sampleData: {
+      studioName: "Yoga Space",
+      loginLink: "https://joga.yoga/account/login?email=wlasciciel%40studio.pl",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        studioName: parseRequiredString(record, "studioName"),
+        loginLink: parseRequiredString(record, "loginLink"),
+      };
+    },
+    component: (data) => <StudioClaimSignupEmail {...data} />,
+  },
+  user_invite: {
+    label: "Konto założone w recepcji",
+    sampleData: {
+      studioName: "Yoga Space",
+      loginLink: "https://joga.yoga/account/login?email=klient%40example.com",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        studioName: parseOptionalString(record, "studioName"),
+        loginLink: parseRequiredString(record, "loginLink"),
+      };
+    },
+    component: (data) => <UserInviteEmail {...data} />,
+  },
+  user_studio_connected: {
+    label: "Nowy wpis na koncie (recepcja)",
+    sampleData: {
+      studioName: "Yoga Space",
+      accountLink: "https://joga.yoga/account",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        studioName: parseOptionalString(record, "studioName"),
+        accountLink: parseRequiredString(record, "accountLink"),
+      };
+    },
+    component: (data) => <UserStudioConnectedEmail {...data} />,
+  },
+  organizer_invite: {
+    label: "Zaproszenie do współorganizacji",
+    sampleData: {
+      eventTitle: "Weekendowy warsztat jogi",
+      organizerName: "Yoga Space",
+      eventLink: "https://joga.yoga/account/wydarzenia",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        eventTitle: parseOptionalString(record, "eventTitle"),
+        organizerName: parseOptionalString(record, "organizerName"),
+        eventLink: parseRequiredString(record, "eventLink"),
+      };
+    },
+    component: (data) => <OrganizerInviteEmail {...data} />,
+  },
+  studio_verification_admin: {
+    label: "Studio do weryfikacji (admin)",
+    sampleData: {
+      draftId: "6f6a5146-c2f5-442d-8717-c8d20b4767c1",
+      studioId: "1f0a3c9d-2b44-4b0e-9a4b-6a2f0c1d7e88",
+      claimantEmail: "wlasciciel@studio.pl",
+      draftKind: "generated",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        draftId: parseRequiredString(record, "draftId"),
+        studioId: parseRequiredString(record, "studioId"),
+        claimantEmail: parseRequiredString(record, "claimantEmail"),
+        draftKind: parseRequiredString(record, "draftKind"),
+      };
+    },
+    component: (data) => <StudioVerificationAdminEmail {...data} />,
+  },
+  schedule_change_single: {
+    label: "Zmiana w grafiku (jeden termin)",
+    sampleData: {
+      classTitle: "Joga dla początkujących",
+      studioId: "1f0a3c9d-2b44-4b0e-9a4b-6a2f0c1d7e88",
+      studioName: "Święta Krowa Studio Jogi i Ruchu",
+      studioAddress: "Łąkowa 3/5 klatka 14, 2p, 90-562 Łódź, Poland",
+      studioUrl: "https://joga.yoga/studio/swieta-krowa",
+      scheduleLink: "https://joga.yoga/account/bookings",
+      color: "blue",
+      changeType: "rescheduled",
+      date: "2026-09-03T18:00:00Z",
+      oldStartTime: "2026-09-03T17:00:00Z",
+      newStartTime: "2026-09-03T18:00:00Z",
+      endTime: "2026-09-03T19:15:00Z",
+      instructorName: "Oleg",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        classTitle: parseOptionalString(record, "classTitle"),
+        ...parseStudioRow(record),
+        scheduleLink: parseOptionalString(record, "scheduleLink"),
+        color: parseOptionalString(record, "color"),
+        ...parseSessionChange(record),
+      };
+    },
+    component: (data) => <ScheduleChangeSingleEmail {...data} />,
+  },
+  schedule_change_multi: {
+    label: "Zmiany w grafiku (wiele terminów)",
+    sampleData: {
+      classTitle: "Joga dla początkujących",
+      studioId: "1f0a3c9d-2b44-4b0e-9a4b-6a2f0c1d7e88",
+      studioName: "Święta Krowa Studio Jogi i Ruchu",
+      studioAddress: "Łąkowa 3/5 klatka 14, 2p, 90-562 Łódź, Poland",
+      studioUrl: "https://joga.yoga/studio/swieta-krowa",
+      scheduleLink: "https://joga.yoga/account/bookings",
+      color: "blue",
+      sessions: [
+        {
+          date: "2026-09-03T18:00:00Z",
+          changeType: "rescheduled",
+          oldStartTime: "2026-09-03T17:00:00Z",
+          newStartTime: "2026-09-03T18:00:00Z",
+          endTime: "2026-09-03T19:15:00Z",
+          instructorName: "Oleg",
+        },
+        {
+          date: "2026-09-10T17:00:00Z",
+          changeType: "instructor_changed",
+          endTime: "2026-09-10T18:15:00Z",
+          instructorName: "Anna",
+          previousInstructorName: "Oleg",
+        },
+        { date: "2026-09-17T17:00:00Z", changeType: "cancelled", endTime: "2026-09-17T18:15:00Z" },
+      ],
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      const sessions = record.sessions;
+      if (!Array.isArray(sessions) || sessions.length === 0) {
+        throw new TemplateRenderError("Invalid payload", 400, [
+          "sessions must be a non-empty array",
+        ]);
+      }
+      return {
+        classTitle: parseOptionalString(record, "classTitle"),
+        ...parseStudioRow(record),
+        scheduleLink: parseOptionalString(record, "scheduleLink"),
+        color: parseOptionalString(record, "color"),
+        sessions: sessions.map((session) => parseSessionChange(asRecord(session))),
+      };
+    },
+    component: (data) => <ScheduleChangeMultiEmail {...data} />,
+  },
+  booking_confirmed: {
+    label: "Potwierdzenie rezerwacji zajęć",
+    sampleData: {
+      classTitle: "Joga dla początkujących",
+      color: "green",
+      startTime: "2026-09-03T18:00:00Z",
+      endTime: "2026-09-03T19:15:00Z",
+      roomName: "Sala Lotos",
+      instructorName: "Oleg Gorbatiuk",
+      instructorId: "9b1f6c8e-2a44-4e0b-8a4b-6a2f0c1d7e10",
+      instructorShortBio: "Joga jest częścią mojego życia od wielu lat",
+      instructorUrl: "https://joga.yoga/instruktor/oleg",
+      locationAddress: "Łąkowa 3/5 klatka 14, 2p, 90-562 Łódź, Poland",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=%C5%81%C4%85kowa+3%2F5",
+      fundingLabel: "Opłacone karnetem",
+      freeCancellationDeadline: "2026-09-03T10:00:00Z",
+      bookingUrl: "https://joga.yoga/account/bookings",
+      studioId: "1f0a3c9d-2b44-4b0e-9a4b-6a2f0c1d7e88",
+      studioName: "Święta Krowa Studio Jogi i Ruchu",
+      studioAddress: "Łąkowa 3/5 klatka 14, 2p, 90-562 Łódź, Poland",
+      studioUrl: "https://joga.yoga/studio/swieta-krowa",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        ...parseStudioRow(record),
+        classTitle: parseOptionalString(record, "classTitle"),
+        color: parseOptionalString(record, "color"),
+        startTime: parseRequiredString(record, "startTime"),
+        endTime: parseOptionalString(record, "endTime"),
+        roomName: parseOptionalString(record, "roomName"),
+        instructorName: parseOptionalString(record, "instructorName"),
+        instructorId: parseOptionalString(record, "instructorId"),
+        instructorImageId: parseOptionalString(record, "instructorImageId"),
+        instructorShortBio: parseOptionalString(record, "instructorShortBio"),
+        instructorUrl: parseOptionalString(record, "instructorUrl"),
+        locationAddress: parseOptionalString(record, "locationAddress"),
+        mapsUrl: parseOptionalString(record, "mapsUrl"),
+        fundingLabel: parseOptionalString(record, "fundingLabel"),
+        freeCancellationDeadline: parseOptionalString(record, "freeCancellationDeadline"),
+        bookingUrl: parseOptionalString(record, "bookingUrl"),
+      };
+    },
+    component: (data) => <BookingConfirmedEmail {...data} />,
   },
 };
 

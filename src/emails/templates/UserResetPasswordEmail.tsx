@@ -1,5 +1,6 @@
-import { Button, Link, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 
+import { CallToAction } from "@/emails/components/CallToAction";
 import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 
 export interface UserResetPasswordEmailProps {
@@ -7,8 +8,6 @@ export interface UserResetPasswordEmailProps {
 }
 
 export function UserResetPasswordEmail({ resetLink }: UserResetPasswordEmailProps) {
-  const buttonColor = "#50505a";
-
   return (
     <BaseEmailLayout
       preview="Zmień hasło do konta"
@@ -19,19 +18,10 @@ export function UserResetPasswordEmail({ resetLink }: UserResetPasswordEmailProp
         Otrzymaliśmy prośbę o zmianę hasła. Jeśli to Ty, kliknij przycisk poniżej i ustaw nowe
         hasło.
       </Text>
-      <Button
-        href={resetLink}
-        className="mt-6 rounded-lg px-6 py-3 text-sm font-semibold text-white no-underline"
-        style={{ backgroundColor: buttonColor }}
-      >
-        Zmień hasło
-      </Button>
-      <Text className="m-0 mt-6 text-sm leading-6 text-gray-600">
+      <CallToAction href={resetLink}>Zmień hasło</CallToAction>
+      <Text className="m-0 mt-4 text-xs leading-5 text-gray-500">
         Jeśli to nie Ty, zignoruj tę wiadomość. Twoje obecne hasło pozostanie bez zmian.
       </Text>
-      <Link href={resetLink} className="text-sm underline" style={{ color: buttonColor }}>
-        {resetLink}
-      </Link>
     </BaseEmailLayout>
   );
 }

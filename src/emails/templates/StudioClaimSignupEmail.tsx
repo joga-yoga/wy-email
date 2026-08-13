@@ -1,5 +1,6 @@
-import { Button, Link, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 
+import { CallToAction } from "@/emails/components/CallToAction";
 import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 
 export interface StudioClaimSignupEmailProps {
@@ -7,12 +8,7 @@ export interface StudioClaimSignupEmailProps {
   loginLink: string;
 }
 
-export function StudioClaimSignupEmail({
-  studioName,
-  loginLink,
-}: StudioClaimSignupEmailProps) {
-  const buttonColor = "#50505a";
-
+export function StudioClaimSignupEmail({ studioName, loginLink }: StudioClaimSignupEmailProps) {
   return (
     <BaseEmailLayout
       preview={`Utwórz konto i przejmij studio: ${studioName}`}
@@ -23,19 +19,7 @@ export function StudioClaimSignupEmail({
         Utwórz bezpłatne konto, aby przejąć kontrolę nad profilem studia{" "}
         <strong>{studioName}</strong> — edytować dane, sale, ofertę i zdjęcia.
       </Text>
-      <Button
-        href={loginLink}
-        className="mt-6 rounded-lg px-6 py-3 text-sm font-semibold text-white no-underline"
-        style={{ backgroundColor: buttonColor }}
-      >
-        Zarejestruj się i przejmij studio
-      </Button>
-      <Text className="m-0 mt-6 text-sm leading-6 text-gray-600">
-        Jeśli przycisk nie działa, skopiuj ten link:
-      </Text>
-      <Link href={loginLink} className="text-sm underline" style={{ color: buttonColor }}>
-        {loginLink}
-      </Link>
+      <CallToAction href={loginLink}>Zarejestruj się i przejmij studio</CallToAction>
       <Text className="m-0 mt-4 text-xs leading-5 text-gray-500">
         Jeśli nie chcesz przejąć tego studia, możesz zignorować tę wiadomość.
       </Text>

@@ -4,7 +4,7 @@ import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 import { formatDatePl } from "@/emails/utils/formatDatePl";
 
 export interface ContactRequestAdminEmailProps {
-  requestId: string;
+  requestId?: string | null;
   email?: string | null;
   contactInfo?: string | null;
   message: string;
@@ -26,9 +26,11 @@ export function ContactRequestAdminEmail({
       title="Nowe zapytanie kontaktowe"
       subtitle="Ktoś ze społeczności joga.yoga przesłał nową wiadomość."
     >
-      <Text className="m-0 text-sm leading-6 text-gray-700">
-        <strong>ID:</strong> {requestId}
-      </Text>
+      {requestId ? (
+        <Text className="m-0 text-sm leading-6 text-gray-700">
+          <strong>ID:</strong> {requestId}
+        </Text>
+      ) : null}
       <Text className="m-0 text-sm leading-6 text-gray-700">
         <strong>Email:</strong> {email || "-"}
       </Text>
@@ -48,7 +50,6 @@ export function ContactRequestAdminEmail({
 }
 
 ContactRequestAdminEmail.PreviewProps = {
-  requestId: "6f6a5146-c2f5-442d-8717-c8d20b4767c1",
   email: "user@example.com",
   contactInfo: "@telegram",
   message: "Dzień dobry, proszę o kontakt w sprawie mojego wyjazdu.",

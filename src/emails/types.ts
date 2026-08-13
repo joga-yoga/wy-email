@@ -13,7 +13,14 @@ export type TemplateName =
   | "instructor_claim_existing"
   | "instructor_claim_signup"
   | "studio_claim_existing"
-  | "studio_claim_signup";
+  | "studio_claim_signup"
+  | "user_invite"
+  | "user_studio_connected"
+  | "organizer_invite"
+  | "studio_verification_admin"
+  | "schedule_change_single"
+  | "schedule_change_multi"
+  | "booking_confirmed";
 
 export interface UserVerifyEmailData {
   confirmLink: string;
@@ -30,7 +37,9 @@ export interface CrmOtpCodeData {
 }
 
 export interface ContactRequestAdminData {
-  requestId: string;
+  // Optional since the `contact_requests` table was dropped: the platform contact form
+  // persists nothing, so there is no id to quote.
+  requestId?: string | null;
   email?: string | null;
   contactInfo?: string | null;
   message: string;
@@ -128,6 +137,82 @@ export interface StudioClaimSignupData {
   loginLink: string;
 }
 
+export interface UserInviteData {
+  studioName?: string | null;
+  loginLink: string;
+}
+
+export interface UserStudioConnectedData {
+  studioName?: string | null;
+  accountLink: string;
+}
+
+export interface OrganizerInviteData {
+  eventTitle?: string | null;
+  organizerName?: string | null;
+  eventLink: string;
+}
+
+export interface StudioVerificationAdminData {
+  draftId: string;
+  studioId: string;
+  claimantEmail: string;
+  draftKind: string;
+}
+
+export interface ScheduleChangeSessionData {
+  date?: string | null;
+  changeType: string;
+  oldStartTime?: string | null;
+  newStartTime?: string | null;
+  endTime?: string | null;
+  instructorName?: string | null;
+  instructorId?: string | null;
+  instructorImageId?: string | null;
+  previousInstructorName?: string | null;
+}
+
+export interface StudioRowFields {
+  studioId?: string | null;
+  studioName?: string | null;
+  studioAddress?: string | null;
+  studioImageId?: string | null;
+  studioUrl?: string | null;
+}
+
+export interface ScheduleChangeSingleData extends ScheduleChangeSessionData, StudioRowFields {
+  classTitle?: string | null;
+  scheduleLink?: string | null;
+  /** One of the seven class hues; anything else falls back to grey. */
+  color?: string | null;
+}
+
+export interface ScheduleChangeMultiData extends StudioRowFields {
+  classTitle?: string | null;
+  scheduleLink?: string | null;
+  color?: string | null;
+  sessions: ScheduleChangeSessionData[];
+}
+
+export interface BookingConfirmedData extends StudioRowFields {
+  classTitle?: string | null;
+  color?: string | null;
+  startTime: string;
+  endTime?: string | null;
+  roomName?: string | null;
+  instructorName?: string | null;
+  instructorId?: string | null;
+  instructorImageId?: string | null;
+  instructorShortBio?: string | null;
+  instructorUrl?: string | null;
+  locationAddress?: string | null;
+  /** Prebuilt Google Maps URL; the backend composes it from address/place id/coords. */
+  mapsUrl?: string | null;
+  fundingLabel?: string | null;
+  freeCancellationDeadline?: string | null;
+  bookingUrl?: string | null;
+}
+
 export interface TemplateDataByName {
   user_verify_email: UserVerifyEmailData;
   user_reset_password: UserResetPasswordData;
@@ -144,4 +229,11 @@ export interface TemplateDataByName {
   instructor_claim_signup: InstructorClaimSignupData;
   studio_claim_existing: StudioClaimExistingData;
   studio_claim_signup: StudioClaimSignupData;
+  user_invite: UserInviteData;
+  user_studio_connected: UserStudioConnectedData;
+  organizer_invite: OrganizerInviteData;
+  studio_verification_admin: StudioVerificationAdminData;
+  schedule_change_single: ScheduleChangeSingleData;
+  schedule_change_multi: ScheduleChangeMultiData;
+  booking_confirmed: BookingConfirmedData;
 }

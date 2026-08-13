@@ -1,5 +1,6 @@
-import { Button, Link, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 
+import { CallToAction } from "@/emails/components/CallToAction";
 import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 
 export interface UserVerifyEmailProps {
@@ -8,8 +9,6 @@ export interface UserVerifyEmailProps {
 }
 
 export function UserVerifyEmail({ confirmLink, isResend = false }: UserVerifyEmailProps) {
-  const buttonColor = "#50505a";
-
   return (
     <BaseEmailLayout
       preview="Potwierdź swój adres e-mail"
@@ -24,19 +23,7 @@ export function UserVerifyEmail({ confirmLink, isResend = false }: UserVerifyEma
         Potwierdź adres e-mail, żeby bezpiecznie korzystać z konta i otrzymywać ważne informacje o
         swoich rezerwacjach.
       </Text>
-      <Button
-        href={confirmLink}
-        className="mt-6 rounded-lg px-6 py-3 text-sm font-semibold text-white no-underline"
-        style={{ backgroundColor: buttonColor }}
-      >
-        Potwierdź e-mail
-      </Button>
-      <Text className="m-0 mt-6 text-sm leading-6 text-gray-600">
-        Jeśli przycisk nie działa, skopiuj ten link:
-      </Text>
-      <Link href={confirmLink} className="text-sm underline" style={{ color: buttonColor }}>
-        {confirmLink}
-      </Link>
+      <CallToAction href={confirmLink}>Potwierdź e-mail</CallToAction>
     </BaseEmailLayout>
   );
 }

@@ -1,5 +1,6 @@
-import { Button, Link, Text } from "@react-email/components";
+import { Text } from "@react-email/components";
 
+import { CallToAction } from "@/emails/components/CallToAction";
 import { BaseEmailLayout } from "@/emails/layouts/BaseEmailLayout";
 
 export interface InstructorClaimExistingEmailProps {
@@ -13,8 +14,6 @@ export function InstructorClaimExistingEmail({
   claimLink,
   eventTitle,
 }: InstructorClaimExistingEmailProps) {
-  const buttonColor = "#50505a";
-
   return (
     <BaseEmailLayout
       preview={`Przejmij swój profil instruktora: ${instructorName}`}
@@ -29,19 +28,7 @@ export function InstructorClaimExistingEmail({
         Kliknij poniższy przycisk, aby zalogować się i przejąć kontrolę nad swoim profilem{" "}
         <strong>{instructorName}</strong>.
       </Text>
-      <Button
-        href={claimLink}
-        className="mt-6 rounded-lg px-6 py-3 text-sm font-semibold text-white no-underline"
-        style={{ backgroundColor: buttonColor }}
-      >
-        Przejmij profil
-      </Button>
-      <Text className="m-0 mt-6 text-sm leading-6 text-gray-600">
-        Jeśli przycisk nie działa, skopiuj ten link:
-      </Text>
-      <Link href={claimLink} className="text-sm underline" style={{ color: buttonColor }}>
-        {claimLink}
-      </Link>
+      <CallToAction href={claimLink}>Przejmij profil</CallToAction>
       <Text className="m-0 mt-4 text-xs leading-5 text-gray-500">
         Jeśli nie chcesz przejąć tego profilu, możesz zignorować tę wiadomość — zostaniesz nadal
         widoczny/a jako instruktor na wydarzeniu.
