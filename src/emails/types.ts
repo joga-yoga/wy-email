@@ -11,6 +11,9 @@ export type TemplateName =
   | "order_admin_notification"
   | "order_partner_notification"
   | "instructor_claim_existing"
+  | "instructor_claim_create_profile"
+  | "instructor_roster_invite"
+  | "studio_roster_request"
   | "instructor_claim_signup"
   | "studio_claim_existing"
   | "studio_claim_signup"
@@ -122,6 +125,28 @@ export interface InstructorClaimExistingData {
   eventTitle?: string | null;
 }
 
+/** WY-63 variant 3: an account with no instructor profile yet. */
+export interface InstructorClaimCreateProfileData {
+  instructorName: string;
+  loginLink: string;
+  eventTitle?: string | null;
+}
+
+/** WY-63 variant 2: an established instructor invited onto a studio's team. */
+export interface InstructorRosterInviteData {
+  studioName: string;
+  instructorName?: string | null;
+  inboxLink: string;
+}
+
+/** WY-64 case 3: an instructor asks to join a studio, addressed to the studio. */
+export interface StudioRosterRequestData {
+  studioName: string;
+  instructorName: string;
+  instructorSlug?: string | null;
+  inboxLink: string;
+}
+
 export interface InstructorClaimSignupData {
   instructorName: string;
   loginLink: string;
@@ -131,11 +156,13 @@ export interface InstructorClaimSignupData {
 export interface StudioClaimExistingData {
   studioName: string;
   loginLink: string;
+  invitedByInstructorName?: string | null;
 }
 
 export interface StudioClaimSignupData {
   studioName: string;
   loginLink: string;
+  invitedByInstructorName?: string | null;
 }
 
 export interface UserInviteData {
@@ -235,6 +262,9 @@ export interface TemplateDataByName {
   order_partner_notification: OrderPartnerNotificationData;
   instructor_claim_existing: InstructorClaimExistingData;
   instructor_claim_signup: InstructorClaimSignupData;
+  instructor_claim_create_profile: InstructorClaimCreateProfileData;
+  instructor_roster_invite: InstructorRosterInviteData;
+  studio_roster_request: StudioRosterRequestData;
   studio_claim_existing: StudioClaimExistingData;
   studio_claim_signup: StudioClaimSignupData;
   user_invite: UserInviteData;

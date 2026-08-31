@@ -7,10 +7,12 @@ import { BookingConfirmedEmail } from "@/emails/templates/BookingConfirmedEmail"
 import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdminEmail";
 import { CrmOtpEmail } from "@/emails/templates/CrmOtpEmail";
 import { EventContactRequestEmail } from "@/emails/templates/EventContactRequestEmail";
+import { InstructorClaimCreateProfileEmail } from "@/emails/templates/InstructorClaimCreateProfileEmail";
 import { InstructorClaimExistingEmail } from "@/emails/templates/InstructorClaimExistingEmail";
 import { InstructorClaimSignupEmail } from "@/emails/templates/InstructorClaimSignupEmail";
 import { InstructorContactConfirmationEmail } from "@/emails/templates/InstructorContactConfirmationEmail";
 import { InstructorContactRequestEmail } from "@/emails/templates/InstructorContactRequestEmail";
+import { InstructorRosterInviteEmail } from "@/emails/templates/InstructorRosterInviteEmail";
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
@@ -19,6 +21,7 @@ import { ScheduleChangeMultiEmail } from "@/emails/templates/ScheduleChangeMulti
 import { ScheduleChangeSingleEmail } from "@/emails/templates/ScheduleChangeSingleEmail";
 import { StudioClaimExistingEmail } from "@/emails/templates/StudioClaimExistingEmail";
 import { StudioClaimSignupEmail } from "@/emails/templates/StudioClaimSignupEmail";
+import { StudioRosterRequestEmail } from "@/emails/templates/StudioRosterRequestEmail";
 import { StudioVerificationAdminEmail } from "@/emails/templates/StudioVerificationAdminEmail";
 import { UserInviteEmail } from "@/emails/templates/UserInviteEmail";
 import { UserResetPasswordEmail } from "@/emails/templates/UserResetPasswordEmail";
@@ -361,6 +364,59 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
     },
     component: (data) => <OrderPartnerNotificationEmail {...data} />,
   },
+  instructor_claim_create_profile: {
+    label: "Utwórz profil instruktora (konto bez profilu)",
+    sampleData: {
+      instructorName: "Anna Kowalska",
+      loginLink: "https://joga.yoga/account/login?email=anna%40example.com",
+      eventTitle: null,
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        instructorName: parseRequiredString(record, "instructorName"),
+        loginLink: parseRequiredString(record, "loginLink"),
+        eventTitle: parseOptionalString(record, "eventTitle"),
+      };
+    },
+    component: (data) => <InstructorClaimCreateProfileEmail {...data} />,
+  },
+  instructor_roster_invite: {
+    label: "Zaproszenie do zespołu studia (do instruktora)",
+    sampleData: {
+      studioName: "Yoga Space",
+      instructorName: "Anna Kowalska",
+      inboxLink: "https://joga.yoga/account",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        studioName: parseRequiredString(record, "studioName"),
+        instructorName: parseOptionalString(record, "instructorName"),
+        inboxLink: parseRequiredString(record, "inboxLink"),
+      };
+    },
+    component: (data) => <InstructorRosterInviteEmail {...data} />,
+  },
+  studio_roster_request: {
+    label: "Prośba o dołączenie do studia (do studia)",
+    sampleData: {
+      studioName: "Yoga Space",
+      instructorName: "Anna Kowalska",
+      instructorSlug: "anna-kowalska",
+      inboxLink: "https://joga.yoga/account",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        studioName: parseRequiredString(record, "studioName"),
+        instructorName: parseRequiredString(record, "instructorName"),
+        instructorSlug: parseOptionalString(record, "instructorSlug"),
+        inboxLink: parseRequiredString(record, "inboxLink"),
+      };
+    },
+    component: (data) => <StudioRosterRequestEmail {...data} />,
+  },
   instructor_claim_existing: {
     label: "Przejmij profil instruktora (konto istnieje)",
     sampleData: {
@@ -410,6 +466,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       return {
         studioName: parseRequiredString(record, "studioName"),
         loginLink: parseRequiredString(record, "loginLink"),
+        invitedByInstructorName: parseOptionalString(record, "invitedByInstructorName"),
       };
     },
     component: (data) => <StudioClaimExistingEmail {...data} />,
@@ -425,6 +482,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       return {
         studioName: parseRequiredString(record, "studioName"),
         loginLink: parseRequiredString(record, "loginLink"),
+        invitedByInstructorName: parseOptionalString(record, "invitedByInstructorName"),
       };
     },
     component: (data) => <StudioClaimSignupEmail {...data} />,
