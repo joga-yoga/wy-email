@@ -13,6 +13,7 @@ import { InstructorContactRequestEmail } from "@/emails/templates/InstructorCont
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
+import { AccessGrantedEmail } from "@/emails/templates/AccessGrantedEmail";
 import { OrganizerInviteEmail } from "@/emails/templates/OrganizerInviteEmail";
 import { ScheduleChangeMultiEmail } from "@/emails/templates/ScheduleChangeMultiEmail";
 import { ScheduleChangeSingleEmail } from "@/emails/templates/ScheduleChangeSingleEmail";
@@ -474,6 +475,25 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
       };
     },
     component: (data) => <OrganizerInviteEmail {...data} />,
+  },
+  access_granted: {
+    label: "Otrzymany dostęp",
+    sampleData: {
+      resourceName: "Yoga Space",
+      roleLabel: "recepcja",
+      grantedByName: "Anna Kowalska",
+      panelLink: "https://joga.yoga/account/partner",
+    },
+    validate: (input) => {
+      const record = asRecord(input);
+      return {
+        resourceName: parseOptionalString(record, "resourceName"),
+        roleLabel: parseRequiredString(record, "roleLabel"),
+        grantedByName: parseOptionalString(record, "grantedByName"),
+        panelLink: parseRequiredString(record, "panelLink"),
+      };
+    },
+    component: (data) => <AccessGrantedEmail {...data} />,
   },
   studio_verification_admin: {
     label: "Studio do weryfikacji (admin)",

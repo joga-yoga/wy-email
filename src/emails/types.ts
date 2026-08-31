@@ -17,6 +17,7 @@ export type TemplateName =
   | "user_invite"
   | "user_studio_connected"
   | "organizer_invite"
+  | "access_granted"
   | "studio_verification_admin"
   | "schedule_change_single"
   | "schedule_change_multi"
@@ -153,6 +154,13 @@ export interface OrganizerInviteData {
   eventLink: string;
 }
 
+export interface AccessGrantedData {
+  resourceName?: string | null;
+  roleLabel: string;
+  grantedByName?: string | null;
+  panelLink: string;
+}
+
 export interface StudioVerificationAdminData {
   draftId: string;
   studioId: string;
@@ -232,6 +240,7 @@ export interface TemplateDataByName {
   user_invite: UserInviteData;
   user_studio_connected: UserStudioConnectedData;
   organizer_invite: OrganizerInviteData;
+  access_granted: AccessGrantedData;
   studio_verification_admin: StudioVerificationAdminData;
   schedule_change_single: ScheduleChangeSingleData;
   schedule_change_multi: ScheduleChangeMultiData;
