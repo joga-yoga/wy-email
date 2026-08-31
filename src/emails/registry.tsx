@@ -1,6 +1,7 @@
 import { render } from "@react-email/render";
 import type { ReactElement } from "react";
 
+import { AccessGrantedEmail } from "@/emails/templates/AccessGrantedEmail";
 import { AccountDeletionAdminEmail } from "@/emails/templates/AccountDeletionAdminEmail";
 import { BookingConfirmedEmail } from "@/emails/templates/BookingConfirmedEmail";
 import { ContactRequestAdminEmail } from "@/emails/templates/ContactRequestAdminEmail";
@@ -13,7 +14,6 @@ import { InstructorContactRequestEmail } from "@/emails/templates/InstructorCont
 import { OrderAdminNotificationEmail } from "@/emails/templates/OrderAdminNotificationEmail";
 import { OrderCustomerConfirmationEmail } from "@/emails/templates/OrderCustomerConfirmationEmail";
 import { OrderPartnerNotificationEmail } from "@/emails/templates/OrderPartnerNotificationEmail";
-import { AccessGrantedEmail } from "@/emails/templates/AccessGrantedEmail";
 import { OrganizerInviteEmail } from "@/emails/templates/OrganizerInviteEmail";
 import { ScheduleChangeMultiEmail } from "@/emails/templates/ScheduleChangeMultiEmail";
 import { ScheduleChangeSingleEmail } from "@/emails/templates/ScheduleChangeSingleEmail";
