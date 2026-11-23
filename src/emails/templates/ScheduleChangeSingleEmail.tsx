@@ -10,6 +10,7 @@ import { COLORS } from "@/emails/theme";
 export interface ScheduleChangeSingleEmailProps extends StudioRowData {
   classTitle?: string | null;
   scheduleLink?: string | null;
+  scheduleLinkLabel?: string | null;
   /** One of the seven class hues; anything else falls back to grey. */
   color?: string | null;
   changeType: string;
@@ -36,6 +37,7 @@ export interface ScheduleChangeSingleEmailProps extends StudioRowData {
 export function ScheduleChangeSingleEmail({
   classTitle,
   scheduleLink,
+  scheduleLinkLabel,
   color,
   changeType,
   date,
@@ -92,7 +94,9 @@ export function ScheduleChangeSingleEmail({
       <StudioRow {...studio} />
 
       {scheduleLink ? (
-        <CallToAction href={scheduleLink}>Zobacz grafik</CallToAction>
+        <CallToAction href={scheduleLink}>
+          {scheduleLinkLabel?.trim() || "Zobacz grafik"}
+        </CallToAction>
       ) : (
         <Text
           style={{

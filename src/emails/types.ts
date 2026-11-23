@@ -218,6 +218,7 @@ export interface StudioRowFields {
 export interface ScheduleChangeSingleData extends ScheduleChangeSessionData, StudioRowFields {
   classTitle?: string | null;
   scheduleLink?: string | null;
+  scheduleLinkLabel?: string | null;
   /** One of the seven class hues; anything else falls back to grey. */
   color?: string | null;
 }
@@ -225,6 +226,7 @@ export interface ScheduleChangeSingleData extends ScheduleChangeSessionData, Stu
 export interface ScheduleChangeMultiData extends StudioRowFields {
   classTitle?: string | null;
   scheduleLink?: string | null;
+  scheduleLinkLabel?: string | null;
   color?: string | null;
   sessions: ScheduleChangeSessionData[];
 }
