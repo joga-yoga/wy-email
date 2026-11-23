@@ -595,6 +595,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
         classTitle: parseOptionalString(record, "classTitle"),
         ...parseStudioRow(record),
         scheduleLink: parseOptionalString(record, "scheduleLink"),
+        scheduleLinkLabel: parseOptionalString(record, "scheduleLinkLabel"),
         color: parseOptionalString(record, "color"),
         ...parseSessionChange(record),
       };
@@ -642,6 +643,7 @@ const definitions: { [K in TemplateName]: TemplateDefinition<K> } = {
         classTitle: parseOptionalString(record, "classTitle"),
         ...parseStudioRow(record),
         scheduleLink: parseOptionalString(record, "scheduleLink"),
+        scheduleLinkLabel: parseOptionalString(record, "scheduleLinkLabel"),
         color: parseOptionalString(record, "color"),
         sessions: sessions.map((session) => parseSessionChange(asRecord(session))),
       };

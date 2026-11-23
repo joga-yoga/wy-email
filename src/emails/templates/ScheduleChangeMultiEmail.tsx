@@ -11,6 +11,7 @@ import { COLORS } from "@/emails/theme";
 export interface ScheduleChangeMultiEmailProps extends StudioRowData {
   classTitle?: string | null;
   scheduleLink?: string | null;
+  scheduleLinkLabel?: string | null;
   /** One of the seven class hues; anything else falls back to grey. */
   color?: string | null;
   sessions: SessionChangeCardData[];
@@ -36,6 +37,7 @@ function terminy(n: number): string {
 export function ScheduleChangeMultiEmail({
   classTitle,
   scheduleLink,
+  scheduleLinkLabel,
   color,
   sessions,
   ...studio
@@ -91,7 +93,7 @@ export function ScheduleChangeMultiEmail({
       <StudioRow {...studio} />
 
       {scheduleLink ? (
-        <CallToAction href={scheduleLink}>Zobacz grafik</CallToAction>
+        <CallToAction href={scheduleLink}>{scheduleLinkLabel?.trim() || "Zobacz grafik"}</CallToAction>
       ) : (
         <Text
           style={{
