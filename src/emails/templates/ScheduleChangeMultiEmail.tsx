@@ -93,7 +93,9 @@ export function ScheduleChangeMultiEmail({
       <StudioRow {...studio} />
 
       {scheduleLink ? (
-        <CallToAction href={scheduleLink}>{scheduleLinkLabel?.trim() || "Zobacz grafik"}</CallToAction>
+        <CallToAction href={scheduleLink}>
+          {scheduleLinkLabel?.trim() || "Zobacz grafik"}
+        </CallToAction>
       ) : (
         <Text
           style={{
